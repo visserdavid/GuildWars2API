@@ -47,6 +47,7 @@ tabblad sluit. Met "Remember me" blijft hij in de browser staan tot je op "Remov
 | `js/search.js` | Zoeken in alle opslag |
 | `js/prices.js` | Prijzen van de handelspost |
 | `js/format.js` | Opmaak van getallen en geld |
+| `js/tooltip.js` | Tooltips in de stijl van het spel |
 
 ## Goed om te weten
 

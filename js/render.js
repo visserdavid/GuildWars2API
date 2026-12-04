@@ -1,6 +1,7 @@
 // Algemene weergaven: tabellen, collecties, checklists en ruwe gegevens.
 import { lookup, pretty } from './lookups.js';
 import { LOCALE, formatCoins } from './format.js';
+import { entityTooltip, tooltip } from './tooltip.js';
 import { cleanText, el, icon, lazy, notice } from './views.js';
 
 const PAGE = 100;
@@ -67,11 +68,12 @@ function primitiveText(value, path, ctx, names) {
 /** Naam met (indien bekend) icoon of kleurstaal. */
 export function entity(info, fallback) {
   const rarity = info?.rarity ? `rarity-${info.rarity.toLowerCase()}` : '';
-  return el('span', { class: `entity ${rarity}`, title: cleanText(info?.description) || undefined },
+  const node = el('span', { class: `entity ${rarity}`, tabindex: info ? '0' : undefined },
     info?.icon && icon(info.icon, '', 28),
     info?.color && el('span', { class: 'swatch', style: `background:rgb(${info.color.map(Number).join(',')})` }),
     el('span', { class: 'name' }, info?.name || String(fallback)),
   );
+  return info ? tooltip(node, () => entityTooltip(info, fallback)) : node;
 }
 
 function cell(value, path, ctx, names) {

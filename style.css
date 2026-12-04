@@ -125,3 +125,47 @@ dl.compact { margin: 0; gap: 0 0.6rem; }
 [aria-busy="true"] { opacity: 0.5; }
 .money { white-space: nowrap; }
 .value { margin-top: 0; }
+
+/* Tooltips in de stijl van het spel */
+#tooltip {
+  position: fixed;
+  z-index: 100;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 12px));
+  max-height: calc(100vh - 12px);
+  overflow: hidden;
+  pointer-events: none;
+  padding: 0.55rem 0.7rem;
+  color: #fff;
+  background: linear-gradient(160deg, rgba(24, 22, 20, 0.97), rgba(6, 6, 6, 0.96));
+  border: 1px solid #000;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #6a6254, inset 0 0 18px rgba(0, 0, 0, 0.8), 0 6px 18px rgba(0, 0, 0, 0.6);
+  font: 13px/1.35 "PT Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+  text-shadow: 1px 1px 1px #000;
+  white-space: pre-line;
+}
+.tt-header { display: flex; align-items: center; gap: 0.5rem; }
+.tt-header img { flex: none; border: 1px solid #000; }
+.tt-name { flex: 1; font-size: 16px; }
+.tt-title { color: #fd9; }
+.tt-recharge { display: flex; align-items: center; gap: 0.2rem; margin-left: 0.8rem; }
+.tt-section { margin-top: 0.55rem; }
+.tt-text { margin-top: 0.4rem; color: #ddd; }
+.tt-section > .tt-text:first-child { margin-top: 0; }
+.tt-attribute { color: #4f4; }
+.tt-upgrade { color: #7ac8f0; }
+.tt-socket { margin-bottom: 0.35rem; }
+.tt-socket-name { display: flex; align-items: center; gap: 0.35rem; color: #7ac8f0; }
+.tt-empty-slot { color: #aaa; }
+.tt-flavor { color: #9be8e4; }
+.tt-reminder { color: #aaa; }
+.tt-abilitytype { color: #ffec8c; }
+.tt-fact { display: flex; align-items: flex-start; gap: 0.4rem; margin-top: 0.15rem; color: #ccc; }
+.tt-fact img { flex: none; }
+.tt-coins { display: inline-flex; gap: 0.45rem; }
+.tt-coin { display: inline-flex; align-items: center; gap: 0.15rem; }
+.tt-coin.gold { color: #fc6; }
+.tt-coin.silver { color: #ccc; }
+.tt-coin.copper { color: #d98c52; }
+.tt-price { display: flex; justify-content: space-between; gap: 1rem; }

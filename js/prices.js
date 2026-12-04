@@ -47,16 +47,3 @@ export function valueText(entries, prices) {
   const { buy, sell } = totalValue(entries, prices);
   return `Value at highest buy order: ${formatCoins(buy)} · at lowest sell listing: ${formatCoins(sell)}`;
 }
-
-/** Regels voor de tooltip van een item. */
-export function priceLines(entry, prices) {
-  if (!isSellable(entry)) {
-    return [entry.binding === 'Character' ? `Soulbound${entry.bound_to ? ` to ${entry.bound_to}` : ''}` : 'Account Bound'];
-  }
-  const price = prices?.get(entry.id);
-  if (!price) return [];
-  const count = entry.count ?? 1;
-  const line = (label, unit) =>
-    `${label}: ${formatCoins(unit)}${count > 1 ? ` each, ${formatCoins(unit * count)} total` : ''}`;
-  return [line('Buy order', price.buys.unit_price), line('Sell listing', price.sells.unit_price)];
-}

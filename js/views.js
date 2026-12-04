@@ -2,7 +2,8 @@
 // (nooit via innerHTML), zodat ze niet als HTML worden uitgevoerd.
 import { fetchByIds } from './api.js';
 import { LOCALE } from './format.js';
-import { fetchPrices, priceLines, valueText } from './prices.js';
+import { fetchPrices, valueText } from './prices.js';
+import { itemTooltip, skillTooltip, tooltip } from './tooltip.js';
 
 export function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -117,22 +118,16 @@ function describeItem(entry, { items, stats }) {
 }
 
 export function slotTile(entry, lookup) {
-  if (!entry) return el('div', { class: 'tile empty', title: 'Empty' });
-  const info = describeItem(entry, lookup);
-  const tooltip = [
-    info.name,
-    info.item && `${info.item.rarity} · level ${info.item.level}`,
-    info.stat && `Stats: ${info.stat}`,
-    ...info.upgrades.map((n) => `Upgrade: ${n}`),
-    ...info.infusions.map((n) => `Infusion: ${n}`),
-    ...priceLines(entry, lookup.prices),
-    cleanText(info.item?.description),
-  ].filter(Boolean).join('\n');
-
-  return el('div', { class: `tile ${rarityClass(info.item)}`, title: tooltip, 'data-name': info.name.toLowerCase(), tabindex: '0' },
-    icon(info.item?.icon, info.name),
+  if (!entry) {
+    return tooltip(el('div', { class: 'tile empty', 'aria-label': 'Empty' }),
+      () => el('div', { class: 'tt-reminder' }, 'Empty'));
+  }
+  const { name, item } = describeItem(entry, lookup);
+  const tile = el('div', { class: `tile ${rarityClass(item)}`, 'aria-label': name, 'data-name': name.toLowerCase(), tabindex: '0' },
+    icon(item?.icon, name),
     entry.count > 1 && el('span', { class: 'count' }, String(entry.count)),
   );
+  return tooltip(tile, () => itemTooltip(entry, lookup));
 }
 
 export function equipmentView(character) {
@@ -269,8 +264,9 @@ export function buildDetails(build) {
       fetchByIds('/skills', skillIds),
     ]);
 
-    const chip = (info, fallback) => el('li', { class: 'chip', title: cleanText(info?.description) || undefined },
-      icon(info?.icon, '', 36), el('span', {}, info?.name ?? fallback));
+    const withTooltip = (node, info) => (info ? tooltip(node, () => skillTooltip(info)) : node);
+    const chip = (info, fallback) => withTooltip(el('li', { class: 'chip', tabindex: '0' },
+      icon(info?.icon, '', 36), el('span', {}, info?.name ?? fallback)), info);
     const chipList = (title, chips) => chips.length
       ? el('section', {}, el('h3', {}, title), el('ul', { class: 'chips' }, chips))
       : null;
@@ -282,8 +278,8 @@ export function buildDetails(build) {
       return el('section', { class: 'spec' },
         el('h3', {}, icon(info?.icon, '', 32), `${info?.name ?? `Specialization ${spec.id}`}${info?.elite ? ' (elite)' : ''}`),
         el('ul', { class: 'chips' }, [0, 1, 2].flatMap((i) => [
-          minor[i] && el('li', { class: 'chip minor', title: cleanText(traits.get(minor[i])?.description) || undefined },
-            icon(traits.get(minor[i])?.icon, traits.get(minor[i])?.name ?? '', 24)),
+          minor[i] && withTooltip(el('li', { class: 'chip minor', tabindex: '0' },
+            icon(traits.get(minor[i])?.icon, traits.get(minor[i])?.name ?? '', 24)), traits.get(minor[i])),
           major[i] ? chip(traits.get(major[i]), `Trait ${major[i]}`) : el('li', { class: 'chip muted' }, 'Not selected'),
         ])),
       );
