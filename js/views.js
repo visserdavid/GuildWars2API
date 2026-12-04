@@ -1,8 +1,8 @@
 // Opbouw van de schermen. Alle teksten uit de API gaan als tekstknoop de pagina in
 // (nooit via innerHTML), zodat ze niet als HTML worden uitgevoerd.
 import { fetchByIds } from './api.js';
-
-export const LOCALE = 'en-GB';
+import { LOCALE } from './format.js';
+import { fetchPrices, priceLines, valueText } from './prices.js';
 
 export function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -95,8 +95,11 @@ export async function resolveItems(entries) {
   const present = entries.filter(Boolean);
   const items = await fetchByIds('/items', present.flatMap((e) =>
     [e.id, ...(e.upgrades ?? []), ...(e.infusions ?? [])]));
-  const stats = await fetchByIds('/itemstats', present.map((e) => statId(e, items.get(e.id))));
-  return { items, stats };
+  const [stats, prices] = await Promise.all([
+    fetchByIds('/itemstats', present.map((e) => statId(e, items.get(e.id)))),
+    fetchPrices(present.map((e) => e.id)),
+  ]);
+  return { items, stats, prices };
 }
 
 const statId = (entry, item) => entry.stats?.id ?? item?.details?.infix_upgrade?.id;
@@ -122,6 +125,7 @@ export function slotTile(entry, lookup) {
     info.stat && `Stats: ${info.stat}`,
     ...info.upgrades.map((n) => `Upgrade: ${n}`),
     ...info.infusions.map((n) => `Infusion: ${n}`),
+    ...priceLines(entry, lookup.prices),
     cleanText(info.item?.description),
   ].filter(Boolean).join('\n');
 
@@ -227,6 +231,7 @@ export function bankView(bank) {
     return el('section', {},
       el('h2', {}, 'Bank'),
       el('p', { class: 'summary' }, `${filled} of ${bank.length} slots used`),
+      el('p', { class: 'summary value' }, valueText(bank, lookup.prices)),
       el('div', { class: 'toolbar' }, search, result),
       grid,
     );

@@ -75,6 +75,8 @@ function describeError(status, text) {
 // Cache per endpoint: id -> object, of null als de API het id niet kent.
 const caches = new Map();
 
+export const clearCache = (endpoint) => caches.delete(endpoint);
+
 /** Haalt publieke gegevens op voor een lijst id's. Geeft een Map id -> object terug. */
 export async function fetchByIds(endpoint, ids) {
   if (!caches.has(endpoint)) caches.set(endpoint, new Map());

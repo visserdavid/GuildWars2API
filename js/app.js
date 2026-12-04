@@ -2,6 +2,8 @@
 import { getCharacters, getTokenInfo } from './api.js';
 import { GROUPS, NEEDED } from './endpoints.js';
 import { diagnoseView, groupView } from './explorer.js';
+import { clearPrices } from './prices.js';
+import { searchView } from './search.js';
 import {
   buildView, craftingView, el, equipmentView, formatAge, inventoryView, notice, overview,
 } from './views.js';
@@ -138,6 +140,8 @@ function showSection(id, title, build) {
 
 const SECTIONS = [
   ['characters', 'Characters', showCharacters],
+  ['search', 'Item Search', () => showSection('search', 'Item Search',
+    (session) => searchView(session, () => loadCharacters(session)))],
   ...GROUPS.map((group) => [group.id, group.label, () => showSection(group.id, group.label,
     (session) => groupView(group, session, () => loadCharacters(session)))]),
   ['diagnose', 'Diagnostics', () => showSection('diagnose', 'Diagnostics',
@@ -155,6 +159,7 @@ form.addEventListener('submit', (event) => {
 
 $('refresh').addEventListener('click', () => {
   state.characters = null;
+  clearPrices();
   currentScreen();
 });
 

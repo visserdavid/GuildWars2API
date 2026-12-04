@@ -2,8 +2,10 @@
 // Niet opgenomen: /account/mail en /characters/:id/dungeons (inactief in de API) en
 // /createsubtoken (maakt een nieuwe sleutel aan).
 import { apiGet, getAllPages } from './api.js';
+import { formatCoins } from './format.js';
 import { fetchAll, lookup } from './lookups.js';
-import { checklistView, collectionView, dataView, formatCoins, rawView } from './render.js';
+import { fetchPrices, valueText } from './prices.js';
+import { checklistView, collectionView, dataView, rawView } from './render.js';
 import {
   bankView, buildDetails, buildView, craftingView, el, equipmentView, gearList, inventoryView, lazy,
   notice, resolveItems, slotTile, tabPicker,
@@ -58,7 +60,16 @@ function materialsView(materials) {
     groups.push({ name: 'Other', entries: materials.filter((m) => !known.has(m.id) && m.count > 0) });
     const filled = groups.filter((g) => g.entries.length);
     if (!filled.length) return notice('Material storage is empty.');
-    return filled.map((g) => el('section', {}, el('h3', {}, `${g.name} (${g.entries.length})`), grid(g.entries)));
+    const all = filled.flatMap((g) => g.entries);
+    const prices = await fetchPrices(all.map((m) => m.id));
+    return [
+      el('p', { class: 'summary value' }, valueText(all, prices)),
+      ...filled.map((g) => el('section', {},
+        el('h3', {}, `${g.name} (${g.entries.length})`),
+        el('p', { class: 'muted' }, valueText(g.entries, prices)),
+        grid(g.entries),
+      )),
+    ];
   });
 }
 

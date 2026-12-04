@@ -123,3 +123,5 @@ dl.compact { margin: 0; gap: 0 0.6rem; }
 .raw { margin-top: 1.5rem; }
 .raw pre { max-height: 30rem; overflow: auto; background: var(--panel); padding: 1rem; font-size: 0.8rem; }
 [aria-busy="true"] { opacity: 0.5; }
+.money { white-space: nowrap; }
+.value { margin-top: 0; }

@@ -1,14 +1,9 @@
 // Algemene weergaven: tabellen, collecties, checklists en ruwe gegevens.
 import { lookup, pretty } from './lookups.js';
-import { LOCALE, cleanText, el, icon, lazy, notice } from './views.js';
+import { LOCALE, formatCoins } from './format.js';
+import { cleanText, el, icon, lazy, notice } from './views.js';
 
 const PAGE = 100;
-
-export function formatCoins(copper) {
-  const value = Math.abs(copper);
-  const sign = copper < 0 ? '-' : '';
-  return `${sign}${Math.floor(value / 10000).toLocaleString(LOCALE)} g ${Math.floor((value % 10000) / 100)} s ${value % 100} c`;
-}
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const join = (path, key) => (path ? `${path}.${key}` : key);
@@ -105,7 +100,7 @@ function searchText(value, path, ctx, names) {
  * Lange lijst met bladeren en zoeken. Namen worden per pagina opgezocht;
  * pas bij zoeken worden ze allemaal opgehaald.
  */
-function pagedList(rows, path, ctx, renderPage) {
+export function pagedList(rows, path, ctx, renderPage) {
   let page = 0;
   let query = '';
   let turn = 0;
@@ -122,7 +117,8 @@ function pagedList(rows, path, ctx, renderPage) {
       if (query) {
         const all = await resolveNames(rows, path, ctx);
         if (current !== turn) return;
-        filtered = rows.filter((row) => searchText(row, path, ctx, all).toLowerCase().includes(query));
+        const textOf = ctx.searchOf ?? ((row) => searchText(row, path, ctx, all).toLowerCase());
+        filtered = rows.filter((row) => textOf(row).includes(query));
       } else {
         filtered = rows;
       }
@@ -149,9 +145,9 @@ function pagedList(rows, path, ctx, renderPage) {
   }
 
   let timer;
-  const search = rows.length > 10 && el('input', {
+  const search = (rows.length > 10 || ctx.searchOf) && el('input', {
     type: 'search',
-    placeholder: 'Search…',
+    placeholder: ctx.searchLabel ?? 'Search…',
     'aria-label': 'Search list',
     oninput: (event) => {
       clearTimeout(timer);
