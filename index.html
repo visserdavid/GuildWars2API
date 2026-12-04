@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src https://api.guildwars2.com; img-src 'self' data: https://render.guildwars2.com; style-src 'self' 'unsafe-inline'">
+  <title>My Guild Wars 2 Account</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>My Guild Wars 2 Account</h1>
+  </header>
+
+  <main>
+    <form id="key-form" autocomplete="off">
+      <label for="key-input">API Key</label>
+      <input id="key-input" type="password" spellcheck="false" required placeholder="Paste your API key here">
+      <label class="check"><input id="remember" type="checkbox"> Remember me on this computer</label>
+      <button type="submit">Connect</button>
+      <p class="muted">
+        Create a key at
+        <a href="https://account.arena.net/applications" target="_blank" rel="noopener noreferrer">account.arena.net/applications</a>
+        and enable all permissions to see every section (at least <b>account</b>).
+        The key is only stored in this browser and only sent to the official API.
+      </p>
+    </form>
+
+    <div id="status" aria-live="polite"></div>
+
+    <div id="app" hidden>
+      <nav class="toolbar">
+        <span class="muted">My Account</span>
+        <span class="spacer"></span>
+        <button type="button" id="refresh">Refresh</button>
+        <button type="button" id="logout">Remove API Key</button>
+      </nav>
+      <nav class="toolbar" id="sections" aria-label="Sections"></nav>
+      <div id="view"></div>
+    </div>
+  </main>
+
+  <footer class="muted">
+    Data from the official Guild Wars 2 API. This is a personal project, not affiliated with ArenaNet.
+  </footer>
+</body>
+</html>
