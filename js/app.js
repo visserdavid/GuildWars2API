@@ -4,8 +4,9 @@ import { GROUPS, NEEDED } from './endpoints.js';
 import { diagnoseView, groupView } from './explorer.js';
 import { clearPrices } from './prices.js';
 import { searchView } from './search.js';
+import { detailStats } from './stats.js';
 import {
-  buildView, craftingView, el, equipmentView, formatAge, inventoryView, notice, overview,
+  buildView, craftingView, deathsPerHour, el, equipmentView, formatAge, inventoryView, notice, overview,
 } from './views.js';
 
 const STORAGE_KEY = 'gw2-api-key';
@@ -125,7 +126,8 @@ function showCharacter(name) {
     el('h2', {}, character.name),
     el('p', { class: 'summary' },
       `Level ${character.level} ${character.race} ${character.gender} ${character.profession} · `
-      + `${formatAge(character.age)} · ${character.deaths} deaths`),
+      + `${formatAge(character.age)} · ${character.deaths} deaths · ${deathsPerHour(character)}`),
+    detailStats(character, state.key),
     el('div', { class: 'toolbar tabs' }, buttons),
     panel,
   );

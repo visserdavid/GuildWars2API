@@ -1,6 +1,6 @@
 // Zoeken in alle opslag tegelijk: waar ligt welk item, en wat is het waard?
 import { apiGet, fetchByIds } from './api.js';
-import { LOCALE, formatCoins } from './format.js';
+import { LOCALE, coins } from './format.js';
 import { fetchPrices, isSellable, totalValue, valueText } from './prices.js';
 import { entity, pagedList } from './render.js';
 import { el, lazy, notice } from './views.js';
@@ -59,7 +59,7 @@ function resultsTable(rows, prices) {
   const money = (row, side) => {
     if (!row.entries.some(isSellable)) return el('span', { class: 'muted' }, 'Bound');
     if (!prices?.get(row.id)) return el('span', { class: 'muted' }, '—');
-    return formatCoins(totalValue(row.entries, prices)[side]);
+    return coins(totalValue(row.entries, prices)[side]);
   };
   return el('div', { class: 'scroll' }, el('table', {},
     el('thead', {}, el('tr', {}, ['Item', 'Count', 'Locations', 'Buy Order Value', 'Sell Listing Value'].map((t) => el('th', {}, t)))),

@@ -2,7 +2,7 @@
 // Niet opgenomen: /account/mail en /characters/:id/dungeons (inactief in de API) en
 // /createsubtoken (maakt een nieuwe sleutel aan).
 import { apiGet, getAllPages } from './api.js';
-import { formatCoins } from './format.js';
+import { Money, coins } from './format.js';
 import { fetchAll, lookup } from './lookups.js';
 import { fetchPrices, valueText } from './prices.js';
 import { checklistView, collectionView, dataView, rawView } from './render.js';
@@ -87,7 +87,7 @@ function stashView(sections) {
   return lazy(async () => {
     const upgrades = await lookup('guildUpgrades', sections.map((s) => s.upgrade_id)).catch(() => new Map());
     return sections.map((s, i) => el('section', {},
-      el('h3', {}, `${upgrades.get(s.upgrade_id)?.name ?? `Section ${i + 1}`} · ${formatCoins(s.coins ?? 0)}`),
+      el('h3', {}, `${upgrades.get(s.upgrade_id)?.name ?? `Section ${i + 1}`} ·`, coins(s.coins ?? 0)),
       grid(s.inventory ?? []),
     ));
   });
@@ -124,7 +124,7 @@ const wallet = {
   load: get('/account/wallet'),
   // Valuta 1 is geld: toon als goud, zilver en koper.
   render: (rows, context) => data({ id: 'currencies' })(
-    rows.map((r) => (r.id === 1 ? { ...r, value: formatCoins(r.value) } : r)), context),
+    rows.map((r) => (r.id === 1 ? { ...r, value: new Money(r.value) } : r)), context),
 };
 
 const accountGroups = [

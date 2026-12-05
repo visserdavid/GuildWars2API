@@ -8,7 +8,8 @@ Plain HTML, CSS and JavaScript, with nothing to install and no build step.
 
 ## Features
 
-- **Characters:** equipment, inventory, builds and crafting.
+- **Characters:** equipment, inventory, builds and crafting, plus at-a-glance stats such as deaths
+  per hour, last played, share of playtime, elite specialization and gear quality.
 - **Item Search:** searches all your storage and characters at once.
 - **Trading Post values:** Bank, Material Storage and Item Search show what your items are worth,
   excluding bound items and Trading Post fees.
@@ -50,6 +51,7 @@ browser until you click "Remove API Key". Never put your key in a file in this r
 | `js/api.js` | Communication with the API |
 | `js/app.js` | Key handling and navigation |
 | `js/views.js` | Character screens and bank |
+| `js/stats.js` | Character statistics |
 | `js/endpoints.js` | Registry of all endpoints |
 | `js/explorer.js` | Section screens and diagnostics |
 | `js/render.js` | Tables, collections and checklists |

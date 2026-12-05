@@ -3,6 +3,7 @@
 import { fetchByIds } from './api.js';
 import { LOCALE } from './format.js';
 import { fetchPrices, valueText } from './prices.js';
+import { cardStats } from './stats.js';
 import { itemTooltip, skillTooltip, tooltip } from './tooltip.js';
 
 export function el(tag, props = {}, ...children) {
@@ -42,7 +43,7 @@ export const icon = (src, alt = '', size = 48) =>
 
 export const rarityClass = (item) => `rarity-${(item?.rarity ?? 'unknown').toLowerCase()}`;
 
-const SLOT_GROUPS = [
+export const SLOT_GROUPS = [
   ['Weapons', {
     WeaponA1: 'Main Hand (Set 1)', WeaponA2: 'Off Hand (Set 1)',
     WeaponB1: 'Main Hand (Set 2)', WeaponB2: 'Off Hand (Set 2)',
@@ -73,6 +74,13 @@ export function formatAge(seconds) {
 
 const formatNumber = (n) => (n ?? 0).toLocaleString(LOCALE);
 
+/** Sterfgevallen per gespeeld uur; zonder speeltijd valt er niets te berekenen. */
+export function deathsPerHour(character) {
+  if (!character.age) return '— deaths per hour';
+  const rate = (character.deaths ?? 0) / (character.age / 3600);
+  return `${rate.toLocaleString(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} deaths per hour`;
+}
+
 export function overview(characters, onSelect) {
   if (!characters.length) return notice('This account has no characters yet.');
   const totalAge = characters.reduce((sum, c) => sum + (c.age ?? 0), 0);
@@ -87,6 +95,8 @@ export function overview(characters, onSelect) {
         el('strong', {}, c.name),
         el('span', {}, `Level ${c.level} ${c.race} ${c.profession}`),
         el('span', { class: 'muted' }, `${formatAge(c.age)} · ${formatNumber(c.deaths)} deaths`),
+        el('span', { class: 'muted' }, deathsPerHour(c)),
+        cardStats(c, totalAge),
       ))),
   );
 }

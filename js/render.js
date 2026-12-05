@@ -1,6 +1,6 @@
 // Algemene weergaven: tabellen, collecties, checklists en ruwe gegevens.
 import { lookup, pretty } from './lookups.js';
-import { LOCALE, formatCoins } from './format.js';
+import { LOCALE, Money, coinText, coins } from './format.js';
 import { entityTooltip, tooltip } from './tooltip.js';
 import { cleanText, el, icon, lazy, notice } from './views.js';
 
@@ -57,7 +57,7 @@ async function resolveNames(values, path, ctx) {
 
 function primitiveText(value, path, ctx, names) {
   const kind = hintFor(ctx.hints, path);
-  if (kind === 'coins' && typeof value === 'number') return formatCoins(value);
+  if (kind === 'coins' && typeof value === 'number') return coinText(value);
   if (kind) return names.get(kind)?.get(value)?.name ?? String(value);
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
   if (typeof value === 'number') return value.toLocaleString(LOCALE);
@@ -78,6 +78,7 @@ export function entity(info, fallback) {
 
 function cell(value, path, ctx, names) {
   if (value === null || value === undefined) return el('span', { class: 'muted' }, '—');
+  if (value instanceof Money) return coins(value.copper);
   if (Array.isArray(value)) {
     if (!value.length) return el('span', { class: 'muted' }, '—');
     const list = el('ul', { class: 'nested' }, value.map((v) => el('li', {}, cell(v, path, ctx, names))));
@@ -88,11 +89,13 @@ function cell(value, path, ctx, names) {
       [el('dt', {}, columnTitle(k, join(path, k), ctx)), el('dd', {}, cell(v, join(path, k), ctx, names))]));
   }
   const kind = hintFor(ctx.hints, path);
+  if (kind === 'coins' && typeof value === 'number') return coins(value);
   if (kind && kind !== 'coins') return entity(names.get(kind)?.get(value), value);
   return primitiveText(value, path, ctx, names);
 }
 
 function searchText(value, path, ctx, names) {
+  if (value instanceof Money) return coinText(value.copper);
   if (Array.isArray(value)) return value.map((v) => searchText(v, path, ctx, names)).join(' ');
   if (isObject(value)) return Object.entries(value).map(([k, v]) => searchText(v, join(path, k), ctx, names)).join(' ');
   return value === null || value === undefined ? '' : primitiveText(value, path, ctx, names);

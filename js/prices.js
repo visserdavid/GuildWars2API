@@ -1,6 +1,6 @@
 // Prijzen van de handelspost.
 import { clearCache, fetchByIds } from './api.js';
-import { formatCoins } from './format.js';
+import { coins } from './format.js';
 
 const ENDPOINT = '/commerce/prices';
 const MAX_AGE = 2 * 60 * 1000; // zo lang bewaart de API zelf een prijs
@@ -42,8 +42,9 @@ export function totalValue(entries, prices) {
   return total;
 }
 
+/** Tekst met bedragen, als inhoud voor een element. */
 export function valueText(entries, prices) {
   if (!prices) return 'Trading Post prices are currently unavailable.';
   const { buy, sell } = totalValue(entries, prices);
-  return `Value at highest buy order: ${formatCoins(buy)} · at lowest sell listing: ${formatCoins(sell)}`;
+  return ['Value at highest buy order: ', coins(buy), ' · at lowest sell listing: ', coins(sell)];
 }

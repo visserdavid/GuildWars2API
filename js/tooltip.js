@@ -1,6 +1,6 @@
 // Tooltips in de stijl van Guild Wars 2: één zwevend kader dat de muis volgt.
 // Alle teksten uit de API worden als tekstknoop ingevoegd, nooit via innerHTML.
-import { LOCALE } from './format.js';
+import { LOCALE, coins } from './format.js';
 import { isSellable } from './prices.js';
 import { el } from './views.js';
 
@@ -139,22 +139,6 @@ export function richText(text) {
     }
   }
   return parts;
-}
-
-const COIN = 'https://render.guildwars2.com/file/';
-const COINS = [
-  ['gold', `${COIN}090A980A96D39FD36FBB004903644C6DBEFB1FFB/156904.png`],
-  ['silver', `${COIN}E5A2197D78ECE4AE0349C8B3710D033D22DB0DA6/156907.png`],
-  ['copper', `${COIN}6CF8F96A3299CFC75D5CC90617C3C70331A1EF0E/156902.png`],
-];
-
-export function coins(copper) {
-  const values = [Math.floor(copper / 10000), Math.floor((copper % 10000) / 100), copper % 100];
-  const first = values.findIndex((v) => v > 0);
-  return el('span', { class: 'tt-coins' }, COINS.slice(first < 0 ? 2 : first).map(([name, src], i) => {
-    const value = values[(first < 0 ? 2 : first) + i];
-    return el('span', { class: `tt-coin ${name}` }, number(value), el('img', { src, alt: name, width: 16, height: 16 }));
-  }));
 }
 
 const line = (content, style) => el('div', { class: style }, content);

@@ -53,8 +53,13 @@ button[aria-pressed="true"] { background: var(--accent); border-color: var(--acc
 .notice.error { border-color: var(--accent); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.8rem; }
-.card { display: grid; gap: 0.15rem; text-align: left; padding: 0.9rem 1rem; border-left: 4px solid var(--prof, var(--line)); }
+.card { display: grid; align-content: start; gap: 0.15rem; text-align: left; padding: 0.9rem 1rem; border-left: 4px solid var(--prof, var(--line)); }
 .card strong { font-size: 1.1rem; }
+.share { display: grid; gap: 0.2rem; margin-top: 0.3rem; }
+.bar { display: block; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--prof, var(--muted)); }
+.stats dd > div > p { margin: 0; padding: 0; background: none; border: 0; }
+.rarities { display: inline-flex; flex-wrap: wrap; gap: 0 0.8rem; }
 .prof-guardian { --prof: #72c1d9; }
 .prof-warrior { --prof: #ffd166; }
 .prof-engineer { --prof: #d09c59; }
@@ -126,6 +131,13 @@ dl.compact { margin: 0; gap: 0 0.6rem; }
 .money { white-space: nowrap; }
 .value { margin-top: 0; }
 
+/* Geldbedragen met de muntkleuren uit het spel */
+.coins { display: inline-flex; gap: 0.45rem; vertical-align: bottom; white-space: nowrap; }
+.coin { display: inline-flex; align-items: center; gap: 0.15rem; }
+.coin.gold { color: #fc6; }
+.coin.silver { color: #ccc; }
+.coin.copper { color: #d98c52; }
+
 /* Tooltips in de stijl van het spel */
 #tooltip {
   position: fixed;
@@ -163,9 +175,4 @@ dl.compact { margin: 0; gap: 0 0.6rem; }
 .tt-abilitytype { color: #ffec8c; }
 .tt-fact { display: flex; align-items: flex-start; gap: 0.4rem; margin-top: 0.15rem; color: #ccc; }
 .tt-fact img { flex: none; }
-.tt-coins { display: inline-flex; gap: 0.45rem; }
-.tt-coin { display: inline-flex; align-items: center; gap: 0.15rem; }
-.tt-coin.gold { color: #fc6; }
-.tt-coin.silver { color: #ccc; }
-.tt-coin.copper { color: #d98c52; }
 .tt-price { display: flex; justify-content: space-between; gap: 1rem; }
