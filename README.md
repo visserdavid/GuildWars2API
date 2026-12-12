@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript, with nothing to install and no build step.
 ## Features
 
 - **Characters:** equipment, inventory, builds and crafting, plus at-a-glance stats such as deaths
-  per hour, last played, share of playtime, elite specialization and gear quality.
+  per hour, last played, share of playtime (of the account total, including deleted characters), elite specialization and gear quality.
 - **Item Search:** searches all your storage and characters at once.
 - **Trading Post values:** Bank, Material Storage and Item Search show what your items are worth,
   excluding bound items and Trading Post fees.

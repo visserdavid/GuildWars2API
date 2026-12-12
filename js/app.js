@@ -1,5 +1,5 @@
 // Key-beheer, laden van gegevens en navigatie.
-import { getCharacters, getTokenInfo } from './api.js';
+import { getAccountAge, getCharacters, getTokenInfo } from './api.js';
 import { GROUPS, NEEDED } from './endpoints.js';
 import { diagnoseView, groupView } from './explorer.js';
 import { clearPrices } from './prices.js';
@@ -74,7 +74,14 @@ function setNav(active) {
 
 /** Laadt de karakterlijst één keer per sessie (tot "Vernieuwen"). */
 async function loadCharacters(session) {
-  session.characters ??= await getCharacters(session.key);
+  if (!session.characters) {
+    const [characters, accountAge] = await Promise.all([
+      getCharacters(session.key),
+      session.permissions.has('account') ? getAccountAge(session.key) : null,
+    ]);
+    session.characters = characters;
+    session.accountAge = accountAge;
+  }
   return session.characters;
 }
 
@@ -104,7 +111,7 @@ function showCharacters() {
     view.replaceChildren(notice('Characters require the "characters" permission.', 'warn'));
     return Promise.resolve();
   }
-  return showAsync(loadCharacters, (characters) => overview(characters, showCharacter));
+  return showAsync(loadCharacters, (characters) => overview(characters, showCharacter, state.accountAge));
 }
 
 function showCharacter(name) {

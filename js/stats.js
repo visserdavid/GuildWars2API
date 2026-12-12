@@ -50,7 +50,7 @@ export function craftingText(character) {
   return active.length ? active.map((c) => `${c.discipline} ${c.rating}`).join(' · ') : null;
 }
 
-function playShare(character, totalAge) {
+export function playShare(character, totalAge) {
   if (!totalAge || character.age === undefined) return null;
   const percent = (character.age / totalAge) * 100;
   const label = percent > 0 && percent < 1 ? '<1' : String(Math.round(percent));

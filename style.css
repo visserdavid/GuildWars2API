@@ -55,6 +55,7 @@ button[aria-pressed="true"] { background: var(--accent); border-color: var(--acc
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.8rem; }
 .card { display: grid; align-content: start; gap: 0.15rem; text-align: left; padding: 0.9rem 1rem; border-left: 4px solid var(--prof, var(--line)); }
 .card strong { font-size: 1.1rem; }
+.card.unassigned { border-left-style: dashed; cursor: default; }
 .share { display: grid; gap: 0.2rem; margin-top: 0.3rem; }
 .bar { display: block; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--prof, var(--muted)); }

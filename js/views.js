@@ -3,7 +3,7 @@
 import { fetchByIds } from './api.js';
 import { LOCALE } from './format.js';
 import { fetchPrices, valueText } from './prices.js';
-import { cardStats } from './stats.js';
+import { cardStats, playShare } from './stats.js';
 import { itemTooltip, skillTooltip, tooltip } from './tooltip.js';
 
 export function el(tag, props = {}, ...children) {
@@ -81,15 +81,19 @@ export function deathsPerHour(character) {
   return `${rate.toLocaleString(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} deaths per hour`;
 }
 
-export function overview(characters, onSelect) {
+export function overview(characters, onSelect, accountAge = null) {
   if (!characters.length) return notice('This account has no characters yet.');
-  const totalAge = characters.reduce((sum, c) => sum + (c.age ?? 0), 0);
+  const listedAge = characters.reduce((sum, c) => sum + (c.age ?? 0), 0);
+  // De accounttijd telt ook verwijderde karakters mee; het verschil heeft geen karakter.
+  const totalAge = Math.max(accountAge ?? 0, listedAge);
+  const unassignedAge = accountAge === null ? 0 : totalAge - listedAge;
   const totalDeaths = characters.reduce((sum, c) => sum + (c.deaths ?? 0), 0);
   const sorted = [...characters].sort((a, b) => b.level - a.level || a.name.localeCompare(b.name));
 
   return el('section', {},
     el('p', { class: 'summary' },
-      `${characters.length} ${characters.length === 1 ? 'character' : 'characters'} · ${formatAge(totalAge)} played · ${formatNumber(totalDeaths)} deaths`),
+      `${characters.length} ${characters.length === 1 ? 'character' : 'characters'} · ${formatAge(totalAge)} played · ${formatNumber(totalDeaths)} deaths`
+      + (accountAge === null ? '' : ` · ${formatAge(unassignedAge)} on deleted characters`)),
     el('div', { class: 'cards' }, sorted.map((c) =>
       el('button', { type: 'button', class: `card prof-${c.profession.toLowerCase()}`, onclick: () => onSelect(c.name) },
         el('strong', {}, c.name),
@@ -97,7 +101,13 @@ export function overview(characters, onSelect) {
         el('span', { class: 'muted' }, `${formatAge(c.age)} · ${formatNumber(c.deaths)} deaths`),
         el('span', { class: 'muted' }, deathsPerHour(c)),
         cardStats(c, totalAge),
-      ))),
+      )),
+    accountAge !== null && unassignedAge > 0 && el('div', { class: 'card unassigned' },
+        el('strong', {}, 'No character'),
+        el('span', {}, 'Deleted or unlinked characters'),
+        el('span', { class: 'muted' }, formatAge(unassignedAge)),
+        playShare({ age: unassignedAge }, totalAge),
+      )),
   );
 }
 

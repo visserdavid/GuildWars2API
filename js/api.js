@@ -126,6 +126,17 @@ export async function getAllPages(path, key) {
   return all;
 }
 
+/** Totale speeltijd van het account in seconden, inclusief verwijderde karakters; null als die ontbreekt. */
+export async function getAccountAge(key) {
+  try {
+    const { age } = await apiGet('/account', { key });
+    return Number.isFinite(age) ? age : null;
+  } catch (error) {
+    console.warn(`Account playtime unavailable: ${error.message}`);
+    return null;
+  }
+}
+
 export async function getCharacters(key) {
   try {
     return await apiGet('/characters', { key, params: { ids: 'all' } });
