@@ -63,7 +63,8 @@ export function playShare(character, totalAge) {
 /** Extra regels op een karakterkaart; gebruikt alleen al geladen gegevens. */
 export function cardStats(character, totalAge) {
   return [
-    ...[lastPlayedText(character), birthdayText(character), craftingText(character)]
+    // De verjaardagsregel is lang; twee korte regels houden alle kaarten even hoog.
+    ...[lastPlayedText(character), ...(birthdayText(character)?.split(' · ') ?? []), craftingText(character)]
       .map((text) => text && el('span', { class: 'muted' }, text)),
     playShare(character, totalAge),
   ];
